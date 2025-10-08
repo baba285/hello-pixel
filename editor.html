@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Editor - PhotoEdit Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="editor-page">
+    <!-- Header -->
+    <header class="editor-header">
+      <div class="container">
+        <a href="index.html" class="back-link">← Back to Home</a>
+        <div class="logo">PhotoEdit Pro</div>
+        <button id="exportBtn" class="btn-primary" disabled>Export Photo</button>
+      </div>
+    </header>
+
+    <!-- Editor Content -->
+    <main class="editor-main">
+      <!-- Restructured layout for fixed canvas and sidebar controls -->
+      <div class="editor-container">
+        <!-- Upload Area -->
+        <div id="uploadArea" class="upload-area">
+          <div class="upload-content">
+            <div class="upload-icon">📸</div>
+            <h2 class="upload-title">Upload Your Photo</h2>
+            <p class="upload-description">Drag and drop or click to select</p>
+            <input type="file" id="fileInput" accept="image/*" hidden>
+            <button id="uploadBtn" class="btn-large btn-primary">Choose Photo</button>
+          </div>
+        </div>
+
+        <!-- Canvas Area - Fixed position -->
+        <div id="canvasArea" class="canvas-area-fixed" style="display: none;">
+          <canvas id="canvas"></canvas>
+        </div>
+
+        <!-- Controls Sidebar -->
+        <div id="controlsPanel" class="controls-sidebar" style="display: none;">
+          <h3 class="controls-title">Edit Controls</h3>
+          
+          <!-- Added preset filters section -->
+          <div class="preset-filters">
+            <h4 class="preset-title">Quick Filters</h4>
+            <div class="preset-grid">
+              <button class="preset-btn" data-preset="none">Original</button>
+              <button class="preset-btn" data-preset="vintage">Vintage</button>
+              <button class="preset-btn" data-preset="cool">Cool</button>
+              <button class="preset-btn" data-preset="warm">Warm</button>
+              <button class="preset-btn" data-preset="dramatic">Dramatic</button>
+              <button class="preset-btn" data-preset="bw">B&W</button>
+              <button class="preset-btn" data-preset="vivid">Vivid</button>
+              <button class="preset-btn" data-preset="fade">Fade</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Manual Controls -->
+          <h4 class="preset-title">Manual Adjustments</h4>
+          
+          <div class="control-group">
+            <label class="control-label">
+              <span>Brightness</span>
+              <span id="brightnessValue">100</span>
+            </label>
+            <input type="range" id="brightness" min="0" max="200" value="100" class="slider">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">
+              <span>Contrast</span>
+              <span id="contrastValue">100</span>
+            </label>
+            <input type="range" id="contrast" min="0" max="200" value="100" class="slider">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">
+              <span>Saturation</span>
+              <span id="saturationValue">100</span>
+            </label>
+            <input type="range" id="saturation" min="0" max="200" value="100" class="slider">
+          </div>
+
+          <!-- Added more filter controls -->
+          <div class="control-group">
+            <label class="control-label">
+              <span>Exposure</span>
+              <span id="exposureValue">100</span>
+            </label>
+            <input type="range" id="exposure" min="50" max="150" value="100" class="slider">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">
+              <span>Sharpness</span>
+              <span id="sharpnessValue">0</span>
+            </label>
+            <input type="range" id="sharpness" min="0" max="100" value="0" class="slider">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">
+              <span>Blur</span>
+              <span id="blurValue">0</span>
+            </label>
+            <input type="range" id="blur" min="0" max="10" value="0" class="slider">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">
+              <span>Hue Rotate</span>
+              <span id="hueValue">0</span>
+            </label>
+            <input type="range" id="hue" min="0" max="360" value="0" class="slider">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">
+              <span>Grayscale</span>
+              <span id="grayscaleValue">0</span>
+            </label>
+            <input type="range" id="grayscale" min="0" max="100" value="0" class="slider">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">
+              <span>Sepia</span>
+              <span id="sepiaValue">0</span>
+            </label>
+            <input type="range" id="sepia" min="0" max="100" value="0" class="slider">
+          </div>
+
+          <!-- Added vignette control -->
+          <div class="control-group">
+            <label class="control-label">
+              <span>Vignette</span>
+              <span id="vignetteValue">0</span>
+            </label>
+            <input type="range" id="vignette" min="0" max="100" value="0" class="slider">
+          </div>
+
+          <div class="control-actions">
+            <button id="rotateBtn" class="btn-secondary">Rotate 90°</button>
+            <button id="flipHBtn" class="btn-secondary">Flip Horizontal</button>
+            <button id="flipVBtn" class="btn-secondary">Flip Vertical</button>
+            <button id="resetBtn" class="btn-secondary">Reset All</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
